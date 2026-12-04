@@ -1,0 +1,41 @@
+/* Style « Plein cadre », validé par l'utilisateur le 04/12/2026. Un seul thème : noir,
+   blanc, et une seule couleur, « braise », pour tout ce qui manque. */
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/fonts/big-shoulders-display.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --fond: #050505;
+  --panneau: #141414;
+  --blanc: #ffffff;
+  --gris: #b9b9b9; /* 10:1 sur le fond */
+  --sourd: #8d8d8d; /* 6:1 sur le fond */
+  --eteint: #7d7d7d; /* 4,6:1 sur le panneau */
+  --trait: #2a2a2a;
+  --trait-fin: #1c1c1c;
+  --braise: #ff4a1c; /* 6:1 sur le fond, le noir tient 6,9:1 dessus */
+
+  --titre: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --texte: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --marge: 16px;
+  --onglets: 60px;
+  --haut: env(safe-area-inset-top, 0px);
+  --bas: env(safe-area-inset-bottom, 0px);
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}

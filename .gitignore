@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+.env
+captures/
+
+# notes internes : restent sur le PC, jamais publiées
+CLAUDE.md
+PRODUCT.md
+passation.md
+.impeccable/
+notes/
+maquettes/
+photo_*.jpg
