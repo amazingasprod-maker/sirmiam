@@ -21,6 +21,13 @@ void navigator.storage?.persisted?.().then((deja) => {
   if (!deja) void navigator.storage.persist?.();
 });
 
+// Lien « ?liste=a|b|c » : la liste attend dans la session, l'écran Courses l'ajoute.
+const liste = new URLSearchParams(location.search).get('liste');
+if (liste) {
+  sessionStorage.setItem('liste', liste);
+  history.replaceState(null, '', location.pathname);
+}
+
 createRoot(document.getElementById('racine')!).render(
   <Router base={BASE}>
     <App />

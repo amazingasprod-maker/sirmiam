@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { estimation, listeCourses, type Article } from '../../domain/courses';
 import { JOURS_COURTS, jourSemaine, libelleSemaine, lundiDe, numeroJour, numeroSemaine } from '../../domain/dates';
@@ -26,6 +26,15 @@ export function CoursesPage() {
   const [filtre, setFiltre] = useState('tout');
   const [prixDe, setPrixDe] = useState<Article | null>(null);
   const [saisie, setSaisie] = useState('');
+
+  // liste reçue par un lien (voir main.tsx) : ajoutée une fois, sans doublon
+  useEffect(() => {
+    const liste = sessionStorage.getItem('liste');
+    if (!liste || !semaine || !etat) return;
+    sessionStorage.removeItem('liste');
+    const deja = new Set(etat.libres.map((l) => l.nom));
+    void ajouterLibres(semaine.id, liste.split('|').filter((n) => !deja.has(n.trim())));
+  }, [semaine?.id, etat]);
 
   if (!plats || !ing || !semaines || !prix) return null;
   if (!semaine) {
