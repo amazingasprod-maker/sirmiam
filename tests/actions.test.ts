@@ -6,6 +6,7 @@ import { lundiAGenerer } from '../src/domain/semaine';
 import { REGLAGES_DEFAUT } from '../src/domain/types';
 import {
   ajouterLibre,
+  ajouterLibres,
   basculerCollation,
   basculerDejaLa,
   basculerEtape,
@@ -92,6 +93,11 @@ describe('courses', () => {
     await basculerPris(lundi, 'riz');
     e = (await db.courses.get(lundi))!;
     expect(e.libres).toEqual([]);
+    await ajouterLibres(lundi, ['☐ Riz 1 kg', '', '- Avocats ×7', '• Lait 2 L']);
+    e = (await db.courses.get(lundi))!;
+    expect(e.libres.map((l) => l.nom)).toEqual(['Riz 1 kg', 'Avocats ×7', 'Lait 2 L']);
+    expect(new Set(e.libres.map((l) => l.id)).size).toBe(3);
+    for (const l of e.libres) await supprimerLibre(lundi, l.id);
     expect(e.pris).toEqual([]);
     await enregistrerPrix('riz', 1.99, 500);
     expect(await db.prix.get('riz')).toMatchObject({ prix: 1.99, quantite: 500 });

@@ -58,10 +58,16 @@ export function basculerDejaLa(semaineId: string, ingredientId: string): Promise
   return majCourses(semaineId, (e) => ({ ...e, dejaLa: basculer(e.dejaLa, ingredientId) }));
 }
 
+/** Ajoute un ou plusieurs articles libres d'un coup (liste collée : un article par ligne). */
+export function ajouterLibres(semaineId: string, noms: string[]): Promise<void> {
+  const propres = noms.map((n) => n.replace(/^[\s☐▢□•*·-]+/, '').trim().slice(0, 60)).filter(Boolean);
+  if (!propres.length) return Promise.resolve();
+  const t = Date.now();
+  return majCourses(semaineId, (e) => ({ ...e, libres: [...e.libres, ...propres.map((nom, i) => ({ id: `l-${t}-${i}`, nom, pris: false }))] }));
+}
+
 export function ajouterLibre(semaineId: string, nom: string): Promise<void> {
-  const propre = nom.trim().slice(0, 60);
-  if (!propre) return Promise.resolve();
-  return majCourses(semaineId, (e) => ({ ...e, libres: [...e.libres, { id: `l-${Date.now()}`, nom: propre, pris: false }] }));
+  return ajouterLibres(semaineId, [nom]);
 }
 
 export function basculerLibre(semaineId: string, id: string): Promise<void> {

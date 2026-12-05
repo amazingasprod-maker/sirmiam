@@ -5,7 +5,7 @@ import { JOURS_COURTS, jourSemaine, libelleSemaine, lundiDe, numeroJour, numeroS
 import { fmtEuro, fmtQuantite } from '../../domain/format';
 import { lundiAGenerer, semaineAffichee } from '../../domain/semaine';
 import { RAYONS } from '../../domain/types';
-import { ajouterLibre, basculerLibre, basculerPris, supprimerLibre } from '../../state/actions';
+import { ajouterLibre, ajouterLibres, basculerLibre, basculerPris, supprimerLibre } from '../../state/actions';
 import { useAujourdhui, useEtatCourses, useIngredients, usePlats, usePrix, useReglages, useSemaines } from '../../state/data';
 import { Icon } from '../../ui/Icon';
 import { PrixSheet } from './PrixSheet';
@@ -163,7 +163,13 @@ export function CoursesPage() {
           ajouter();
         }}
       >
-        <input type="text" value={saisie} onChange={(ev) => setSaisie(ev.currentTarget.value)} placeholder="Ajouter un article" aria-label="Ajouter un article" enterKeyHint="done" autoComplete="off" maxLength={60} />
+        <input type="text" value={saisie} onChange={(ev) => setSaisie(ev.currentTarget.value)} placeholder="Ajouter un article, ou coller une liste" aria-label="Ajouter un article, ou coller une liste" onPaste={(ev) => {
+            // une liste collée (un article par ligne) devient autant d'articles
+            const lignes = ev.clipboardData.getData('text').split(/\r?\n/).filter((l) => l.trim());
+            if (lignes.length < 2) return;
+            ev.preventDefault();
+            void ajouterLibres(semaine.id, lignes);
+          }} enterKeyHint="done" autoComplete="off" maxLength={60} />
         <button type="submit" aria-label="Ajouter" disabled={!saisie.trim()}>
           <Icon name="plus" />
         </button>
